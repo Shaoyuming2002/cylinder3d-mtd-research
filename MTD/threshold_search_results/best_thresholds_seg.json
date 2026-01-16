@@ -1,0 +1,22 @@
+{
+  "expert_order": [
+    "child_1",
+    "child_2",
+    "child_3",
+    "child_4"
+  ],
+  "best_thresholds": [
+    0.45000000000000007,
+    0.5500000000000002,
+    0.1
+  ],
+  "avg_miou": 0.45950115846016515,
+  "avg_latency": 0.03299091764762577,
+  "usage_counts": {
+    "child_1": 2838,
+    "child_2": 0,
+    "child_3": 1233,
+    "child_4": 0
+  },
+  "latency_lambda": 0.5
+}

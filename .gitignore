@@ -1,0 +1,74 @@
+# Created by .ignore support plugin (hsz.mobi)
+.idea
+.DS_Store
+
+# ---- Python ----
+# python自动缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# ---- Data ----
+data/
+dataset/
+datasets/
+sequences/
+*/dataset/
+*/datasets/
+*/sequences/
+*.bin
+*.pcd
+*.label
+*.npy
+*.npz
+
+# ---- Logs / Checkpoints ----
+*.log
+logs_dir/
+wandb/
+model_load_dir/
+model_save_dir/
+model_load_dir_nuscenes/
+model_save_dir_nuscenes/
+conf_ckpts/
+ckpts/
+runs/
+*.tar.gz
+tensorboard/
+
+# ---- Large outputs ----
+save/
+output/
+results/
+save_seq/
+save_pred_seq/
+
+# ---- Build / Temp ----
+build/
+dist/
+*.egg-info/
+.tmp/
+
+# ---- OS Files ----
+.DS_Store
+
+# ---- Editor ----
+.vscode/
+.idea/
+
+# ---- Environment ----
+.env/
+.venv/
+venv/
+env/
+conda-env/
+
+# ---- Docker ----
+docker-cache/
+
+mtd_child_create_folder/
+
+robo3d/
+dataloader/dataset_semantickitti.py

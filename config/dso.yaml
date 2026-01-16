@@ -1,0 +1,96 @@
+# Config format schema number
+format_version: 4
+
+###################
+## Model options
+model_params:
+  model_architecture: "cylinder_asym"
+
+  output_shape:
+    - 480
+    - 360
+    - 32
+
+# fea_dim: 9
+  fea_dim: 9
+  out_fea_dim: 256
+  num_class: 29
+  num_input_features: 16
+  use_norm: True
+  init_size: 32
+
+
+###################
+## Dataset options
+dataset_params:
+  dataset_type: "cylinder_dataset"
+  pc_dataset_type: "SemKITTI_sk"
+  ignore_label: 0
+  return_test: False
+  fixed_volume_space: True
+  label_mapping: "./config/label_mapping/dso_mapping.yaml"
+  max_volume_space:
+    - 50
+    - 3.1415926
+    - 2
+  min_volume_space:
+    - 0
+    - -3.1415926
+    - -4
+  #------Flexible Voxelization params------
+  fv_enable: True
+  fv_gamma: 0.03
+  fv_prob: 1.0
+  fv_per_axis: True
+  fv_train_only: True
+  #---------------------------------------
+
+
+###################
+## Data_loader options
+train_data_loader:
+  data_path: "./sequences"
+  imageset: "train"
+  return_ref: True
+  batch_size: 1
+  shuffle: True
+  num_workers: 4
+  # corruption_sets: 
+  #        -  name: "beam_missing"
+  #           data_path: "./dataset/semanticKITTI/dataset/corruption_sequences/cross_sensor/moderate"
+  #           imageset: "train"     # 你 dataset 里自己定义
+  #           return_ref: True
+  #           batch_size: 2
+  #           shuffle: True
+  #           num_workers: 4
+        
+        
+  #        -  name: "motion_blur"
+  #           data_path: "./dataset/semanticKITTI/dataset/corruption_sequences/incomplete_echo/moderate"
+  #           imageset: "train"   # 同理
+  #           return_ref: True
+  #           batch_size: 2
+  #           shuffle: True
+  #           num_workers: 4
+        
+    
+
+val_data_loader:
+  data_path: "./sequences"
+  imageset: "val"
+  return_ref: True
+  batch_size: 1
+  shuffle: False
+  num_workers: 4
+
+
+###################
+## Train params
+train_params:
+  # model_load_path: "./work_dirs/mtd_children/child_0002.pt"
+  model_load_path: "./model_save_dir/dso_semanticKITTI_1.pt"
+  model_save_path: "./model_save_dir/dso_semanticKITTI_1.pt"
+  checkpoint_every_n_steps: 4599
+  max_num_epochs: 40
+  eval_every_n_steps: 4599
+  learning_rate: 0.0015

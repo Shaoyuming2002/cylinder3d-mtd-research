@@ -1,0 +1,201 @@
+
+    # Custom semantics aligned to the provided "Class Definitions" table (IDs 1-30, 255)
+# Note: 29(Sky) and 30(Water Body) are marked as 2D in the table -> ignored by default for LiDAR 3D segmentation.
+
+labels:
+  0: "unlabeled"
+  1: "Person"
+  2: "Rider"
+  3: "Car"
+  4: "Truck"
+  5: "Bus"
+  6: "Motorcycle"
+  7: "Bicycle"
+  8: "Paved Road"
+  9: "Unpaved Road"
+  10: "Sidewalk"
+  11: "Building"
+  12: "Window"
+  13: "Perimeter Barrier"
+  14: "Other Barrier"
+  15: "Overhead Bridge"
+  16: "Gate"
+  17: "Stop"
+  18: "Pole-like Object"
+  19: "Traffic Sign"
+  20: "Traffic Cone"
+  21: "Drain"
+  22: "Terrain"
+  23: "Trunks"
+  24: "Vegetation"
+  27: "Obscurant"
+  28: "Others"
+  29: "Sky"
+  30: "Water Body"
+  255: "Unlabelled"
+
+# Optional visualization colors (BGR). Adjust as you like.
+color_map:  # bgr
+  1:   [30, 30, 255]     # Person
+  2:   [200, 40, 255]    # Rider
+  3:   [245, 150, 100]   # Car
+  4:   [180, 30, 80]     # Truck
+  5:   [250, 80, 100]    # Bus
+  6:   [150, 60, 30]     # Motorcycle
+  7:   [245, 230, 100]   # Bicycle
+  8:   [255, 0, 255]     # Paved Road
+  9:   [255, 150, 255]   # Unpaved Road
+  10:  [75, 0, 75]       # Sidewalk
+  11:  [0, 200, 255]     # Building
+  12:  [0, 255, 255]     # Window
+  13:  [50, 120, 255]    # Perimeter Barrier
+  14:  [0, 150, 255]     # Other Barrier
+  15:  [120, 120, 255]   # Overhead Bridge
+  16:  [255, 200, 0]     # Gate
+  17:  [170, 255, 150]   # Stop
+  18:  [150, 240, 255]   # Pole-like Object
+  19:  [0, 0, 255]       # Traffic Sign
+  20:  [0, 255, 0]       # Traffic Cone
+  21:  [128, 128, 0]     # Drain
+  22:  [80, 240, 150]    # Terrain
+  23:  [0, 60, 135]      # Trunks
+  24:  [0, 175, 0]       # Vegetation
+  27:  [180, 180, 180]   # Obscurant
+  28:  [160, 160, 160]   # Others
+  29:  [255, 255, 255]   # Sky
+  30:  [100, 0, 0]       # Water Body
+  255: [0, 0, 0]         # ignore
+
+# content is dataset-specific; keep as placeholders or recompute from your dataset
+# (safe to remove if your training code doesn't use it)
+# content: {}
+
+# Map raw label IDs -> contiguous train IDs (0..N-1); ignored -> 255
+# Train classes enabled here: 1-24, 27-28  => 26 classes (0..25)
+learning_map:
+  0:   0     # unlabeled -> ignore
+  # 1:   255   # outlier   -> ignore
+
+  1:   1     # Person
+  2:   2     # Rider
+  3:   3     # Car
+  4:   4     # Truck
+  5:   5     # Bus
+  6:   6     # Motorcycle
+  7:   7     # Bicycle
+  8:   8     # Paved Road
+  9:   9     # Unpaved Road
+  10:  10    # Sidewalk
+  11:  11    # Building
+  12:  12    # Window
+  13:  13    # Perimeter Barrier
+  14:  14    # Other Barrier
+  15:  15    # Overhead Bridge
+  16:  16    # Gate
+  17:  17    # Stop
+  18:  18    # Pole-like Object
+  19:  19    # Traffic Sign
+  20:  20    # Traffic Cone
+  21:  21    # Drain
+  22:  22    # Terrain
+  23:  23    # Trunks
+  24:  24    # Vegetation
+  27:  25    # Obscurant
+  28:  26    # Others
+
+  29:  27   # Sky (2D) -> ignore
+  30:  28    # Water Body (2D) -> ignore
+  255: 0   # Unlabelled -> ignore
+
+learning_map_inv:
+  0:  255
+  1:  1
+  2:  2
+  3:  3
+  4:  4
+  5:  5
+  6:  6
+  7:  7
+  8:  8
+  9:  9
+  10: 10
+  11: 11
+  12: 12
+  13: 13
+  14: 14
+  15: 15
+  16: 16
+  17: 17
+  18: 18
+  19: 19
+  20: 20
+  21: 21
+  22: 22
+  23: 23
+  24: 24
+  25: 27
+  26: 28
+  27: 29
+  28: 30
+ 
+
+learning_ignore:
+  0:   True
+  1:   False
+  2:   False
+  3:   False
+  4:   False
+  5:   False
+  6:   False
+  7:   False
+  8:   False
+  9:   False
+  10:  False
+  11:  False
+  12:  False
+  13:  False
+  14:  False
+  15:  False
+  16:  False
+  17:  False
+  18:  False
+  19:  False
+  20:  False
+  21:  False
+  22:  False
+  23:  False
+  24:  False
+  25:  False
+  26:  False
+  27:  False
+  28:  False
+  
+# Keep your original split (sequence IDs) if your dataset follows a similar structure.
+split:
+  train:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  valid:
+    - 11
+  # test:
+  #   - 11
+  #   - 12
+  #   - 13
+  #   - 14
+  #   - 15
+  #   - 16
+  #   - 17
+  #   - 18
+  #   - 19
+  #   - 20
+  #   - 21
+
